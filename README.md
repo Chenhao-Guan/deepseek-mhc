@@ -123,21 +123,37 @@ model = resnet50_mhc(
 
 ## Performance
 
-**Note**: This is an implementation of the mHC framework. Performance characteristics:
+**⚠️ Important Note**: This is an implementation of the mHC framework based on the DeepSeek-AI paper.
 
-| Model                     | Parameters | Speed (vs ResNet) | Notes                    |
-| ------------------------- | ---------- | ----------------- | ------------------------- |
-| ResNet-18                 | 11.2M      | 1.0x              | Baseline                  |
-| ResNet-18-mHC (4 streams) | 11.2M      | 1.4x slower       | +5-10% parameters         |
+**Actual Test Results (CIFAR-10)**:
+| Model                     | Accuracy | Training Configuration |
+| ------------------------- | -------- | --------------------- |
+| **ResNet-18 (standard)**   | ~94%     | Typical result (reference) |
+| **ResNet-18-mHC (tested)** | **78.02%** | 100 epochs, 4 streams |
 
-**Performance Note**:
-- Speed overhead is due to Sinkhorn-Knopp iterations and stream operations
-- Can be optimized by reducing `sinkhorn_iter` or using `use_dynamic_mapping=False`
-- **Accuracy improvements**: Per original paper, mHC shows improved training stability and performance on downstream tasks. However, these results are from the paper and have not been independently verified in this implementation.
+**Analysis**:
+- The current implementation underperforms compared to standard ResNet-18
+- This suggests the implementation may need refinement or the paper's benefits are specific to certain configurations
+- The paper reports improvements on MoE models, not necessarily on standard ResNet
 
-To verify performance yourself:
+**Speed & Parameters**:
+| Model                     | Parameters | Speed (vs ResNet) |
+| ------------------------- | ---------- | ----------------- |
+| ResNet-18                 | 11.2M      | 1.0x              |
+| ResNet-18-mHC (4 streams) | 11.2M      | 1.4x slower       |
+
+**Optimization Options**:
+- Reduce overhead: `sinkhorn_iter=10, use_dynamic_mapping=False`
+- Adjust streams: Try `num_streams=2` for faster training
+
+**To verify or improve performance**:
 ```bash
-python train.py --model resnet18_mhc --dataset cifar10 --epochs 100
+# Test current implementation
+python train.py --model resnet18_mhc --dataset cifar10 --epochs 100 --num_streams 4
+
+# Try different configurations
+python train.py --model resnet18_mhc --dataset cifar10 --epochs 100 --num_streams 2
+python train.py --model resnet18_mhc --dataset cifar10 --epochs 100 --num_streams 4 --use_dynamic_mapping False
 ```
 
 ## Testing
