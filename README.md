@@ -136,12 +136,6 @@ model = resnet50_mhc(
 - This suggests the implementation may need refinement or the paper's benefits are specific to certain configurations
 - The paper reports improvements on MoE models, not necessarily on standard ResNet
 
-**Speed & Parameters**:
-| Model                     | Parameters | Speed (vs ResNet) |
-| ------------------------- | ---------- | ----------------- |
-| ResNet-18                 | 11.2M      | 1.0x              |
-| ResNet-18-mHC (4 streams) | 11.2M      | 1.4x slower       |
-
 **Optimization Options**:
 - Reduce overhead: `sinkhorn_iter=10, use_dynamic_mapping=False`
 - Adjust streams: Try `num_streams=2` for faster training
