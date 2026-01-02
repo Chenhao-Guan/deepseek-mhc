@@ -123,10 +123,22 @@ model = resnet50_mhc(
 
 ## Performance
 
-| Model                     | Parameters | Speed (vs ResNet) | Accuracy |
-| ------------------------- | ---------- | ----------------- | -------- |
-| ResNet-18                 | 11.2M      | 1.0x              | Baseline |
-| ResNet-18-mHC (4 streams) | 11.2M      | 1.4x              | +1-2%    |
+**Note**: This is an implementation of the mHC framework. Performance characteristics:
+
+| Model                     | Parameters | Speed (vs ResNet) | Notes                    |
+| ------------------------- | ---------- | ----------------- | ------------------------- |
+| ResNet-18                 | 11.2M      | 1.0x              | Baseline                  |
+| ResNet-18-mHC (4 streams) | 11.2M      | 1.4x slower       | +5-10% parameters         |
+
+**Performance Note**:
+- Speed overhead is due to Sinkhorn-Knopp iterations and stream operations
+- Can be optimized by reducing `sinkhorn_iter` or using `use_dynamic_mapping=False`
+- **Accuracy improvements**: Per original paper, mHC shows improved training stability and performance on downstream tasks. However, these results are from the paper and have not been independently verified in this implementation.
+
+To verify performance yourself:
+```bash
+python train.py --model resnet18_mhc --dataset cifar10 --epochs 100
+```
 
 ## Testing
 
