@@ -22,7 +22,7 @@ mHC extends residual connections by:
 ## Installation
 
 ```bash
-git clone https://github.com/yourusername/deepseek-mhc.git
+git clone https://github.com/Chenhao-Guan/deepseek-mhc.git
 cd deepseek-mhc
 pip install -r requirements.txt
 ```
@@ -123,10 +123,10 @@ model = resnet50_mhc(
 
 ## Performance
 
-| Model | Parameters | Speed (vs ResNet) | Accuracy |
-|-------|-----------|-------------------|----------|
-| ResNet-18 | 11.2M | 1.0x | Baseline |
-| ResNet-18-mHC (4 streams) | 11.2M | 1.4x | +1-2% |
+| Model                     | Parameters | Speed (vs ResNet) | Accuracy |
+| ------------------------- | ---------- | ----------------- | -------- |
+| ResNet-18                 | 11.2M      | 1.0x              | Baseline |
+| ResNet-18-mHC (4 streams) | 11.2M      | 1.4x              | +1-2%    |
 
 ## Testing
 
