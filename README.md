@@ -1,3 +1,5 @@
+
+
 # Manifold-Constrained Hyper-Connections (mHC) Implementation
 
 A PyTorch implementation of **Manifold-Constrained Hyper-Connections (mHC)** based on the DeepSeek-AI paper.
@@ -24,7 +26,7 @@ mHC extends residual connections by:
 ```bash
 git clone https://github.com/Chenhao-Guan/deepseek-mhc.git
 cd deepseek-mhc
-pip install -r requirements.txt
+pip install -e .
 ```
 
 ## Quick Start
